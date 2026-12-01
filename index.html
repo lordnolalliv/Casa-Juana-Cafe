@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f4ec">
-  <meta name="description" content="Book a table, catering, or a private event at Casa Juana Cafe in Alburquerque, Bohol.">
-  <title>Book a Table or Event | Casa Juana Cafe</title>
+  <meta name="description" content="Discover Filipino comfort food, catering, pickleball, pool days, private events, and overnight stays at Casa Juana Cafe in Alburquerque, Bohol.">
+  <title>Casa Juana Cafe | Food, Events & Stays in Bohol</title>
   <meta property="og:type" content="website">
   <meta property="og:title" content="Casa Juana Cafe | Good food. Good company.">
   <meta property="og:description" content="Filipino comfort food, catering, private events, pickleball, pool days, and overnight stays in Alburquerque, Bohol.">
@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=7">
+  <link rel="stylesheet" href="styles.css?v=8">
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -60,8 +60,8 @@
       <img src="casa-juana-logo.png" alt="Casa Juana Cafe logo">
       <span>Casa Juana <small>Cafe · Catering · Events</small></span>
     </a>
-    <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
-    <nav class="main-nav" aria-label="Main navigation">
+    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="main-navigation">☰</button>
+    <nav class="main-nav" id="main-navigation" aria-label="Main navigation">
       <a href="#experience">The experience</a>
       <a href="#menu">Our food</a>
       <a href="#venue">Venue & stays</a>
@@ -73,9 +73,9 @@
   <main>
     <section class="hero" id="home">
       <div class="hero-carousel" role="region" aria-label="Casa Juana Cafe highlights" aria-roledescription="carousel">
-        <img class="hero-photo is-active" src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=2200&q=90" alt="Sample image of a colorful meal to share" aria-hidden="false">
-        <img class="hero-photo" src="https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=2200&q=90" alt="Sample image of a buffet prepared for a gathering" aria-hidden="true">
-        <img class="hero-photo" src="https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?auto=format&fit=crop&w=2200&q=90" alt="Sample image of a peaceful swimming pool" aria-hidden="true">
+        <img class="hero-photo is-active" src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=2200&q=90" alt="Sample image of a colorful meal to share" aria-hidden="false" fetchpriority="high" decoding="async">
+        <img class="hero-photo" src="https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=2200&q=90" alt="Sample image of a buffet prepared for a gathering" aria-hidden="true" decoding="async">
+        <img class="hero-photo" src="https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?auto=format&fit=crop&w=2200&q=90" alt="Sample image of a peaceful swimming pool" aria-hidden="true" decoding="async">
       </div>
       <div class="hero-overlay"></div>
       <div class="hero-content">
@@ -131,15 +131,15 @@
         </div>
         <div class="offering-grid">
           <article class="offering-card food-card">
-            <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=85" alt="A spread of colorful Filipino comfort food">
+            <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=85" alt="A spread of colorful Filipino comfort food" loading="lazy" decoding="async">
             <div class="card-content"><span class="card-number">01 / CAFE</span><h3>Come by<br>for a bite.</h3><p>Home-style favorites, cafe bites, and something sweet. Dine in or ask about local delivery and packed meals.</p><a href="#booking">Book a table <span>↗</span></a></div>
           </article>
           <article class="offering-card catering-card">
-            <img src="https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=900&q=85" alt="A buffet prepared for a gathering">
+            <img src="https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=900&q=85" alt="A buffet prepared for a gathering" loading="lazy" decoding="async">
             <div class="card-content"><span class="card-number">02 / CATERING</span><h3>Gather 'round<br>the table.</h3><p>Party trays, packed lunches, and buffet spreads made for birthdays, weddings, reunions, and more.</p><a href="#booking">Plan your catering <span>↗</span></a></div>
           </article>
           <article class="offering-card venue-card" id="venue">
-            <img src="https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?auto=format&fit=crop&w=900&q=85" alt="A peaceful private swimming pool">
+            <img src="https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?auto=format&fit=crop&w=900&q=85" alt="A peaceful private swimming pool" loading="lazy" decoding="async">
             <div class="card-content"><span class="card-number">03 / EVENTS & STAYS</span><h3>Your own little<br>getaway.</h3><p>Play pickleball, celebrate, take a dip, or stay the night. Ask us about court bookings, private events, pool days, and overnight packages.</p><a href="#booking">Explore the venue <span>↗</span></a></div>
           </article>
         </div>
@@ -148,7 +148,7 @@
 
     <section class="menu-highlight section-wrap">
       <div class="menu-photo">
-        <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1100&q=90" alt="Freshly prepared dishes ready to share">
+        <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1100&q=90" alt="Freshly prepared dishes ready to share" loading="lazy" decoding="async">
         <span class="photo-caption">A little of everything, please.</span>
       </div>
       <div class="menu-copy">

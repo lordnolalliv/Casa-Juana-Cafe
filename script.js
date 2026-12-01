@@ -16,6 +16,15 @@ mainNav.querySelectorAll("a").forEach((link) => {
   });
 });
 
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && mainNav.classList.contains("is-open")) {
+    mainNav.classList.remove("is-open");
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.setAttribute("aria-label", "Open navigation");
+    menuToggle.focus();
+  }
+});
+
 const carousel = document.querySelector(".hero-carousel");
 const carouselSlides = Array.from(document.querySelectorAll(".hero-photo"));
 const carouselDots = Array.from(document.querySelectorAll(".carousel-dot"));

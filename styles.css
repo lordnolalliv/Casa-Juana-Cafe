@@ -13,6 +13,7 @@ html { scroll-behavior: smooth; }
 body { margin: 0; background: var(--cream); color: var(--ink); font-family: "DM Sans", sans-serif; }
 a { color: inherit; text-decoration: none; }
 button, input, select, textarea { font: inherit; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--orange); outline-offset: 4px; }
 
 .site-header { height: 84px; padding: 0 7.2%; display: flex; align-items: center; justify-content: space-between; background: var(--cream); position: relative; z-index: 3; }
 .brand { display: flex; align-items: center; gap: 11px; font: 700 20px "Playfair Display", Georgia, serif; }
@@ -140,13 +141,13 @@ h1 em, h2 em { font-weight: 500; color: #d9a681; }
 .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; }
 .form-row > div { min-width: 0; }
 .optional { color: #999e95; font-weight: 400; }
-.field-hint { display: block; margin-top: 6px; color: #858b82; font-size: 9px; }
+.field-hint { display: block; margin-top: 6px; color: #727970; font-size: 10px; }
 .booking-form select#booking-occasion { margin-bottom: 1px; }
 .honeypot { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.consent-row { display: flex !important; align-items: flex-start; gap: 9px; color: #6d756c; font-size: 9px !important; font-weight: 400 !important; line-height: 1.55; }
+.consent-row { display: flex !important; align-items: flex-start; gap: 9px; color: #626b62; font-size: 10px !important; font-weight: 400 !important; line-height: 1.55; }
 .booking-form .consent-row input[type="checkbox"] { width: 15px; height: 15px; min-height: 15px; flex: 0 0 15px; margin: 1px 0 0; padding: 0; accent-color: var(--green); }
 .submit-button { width: 100%; margin-top: 18px; justify-content: space-between; min-height: 48px; }
-.form-disclaimer { margin: 11px 0 0; color: #8a8e84; font-size: 9px; line-height: 1.6; }
+.form-disclaimer { margin: 11px 0 0; color: #70776f; font-size: 10px; line-height: 1.65; }
 .form-message { margin: 9px 0 0; color: var(--green); font-size: 10px; }
 
 .faq-section { display: grid; grid-template-columns: .8fr 1.2fr; gap: 10%; padding-top: 82px; padding-bottom: 88px; }
@@ -261,6 +262,9 @@ h1 em, h2 em { font-weight: 500; color: #d9a681; }
   .booking-copy h2 { font-size: 63px; }
   .booking-copy > p:not(.eyebrow) { max-width: 420px; }
   .booking-form { padding: 25px 20px 22px; }
+  .booking-form input, .booking-form select, .booking-form textarea { font-size: 16px; }
+  .booking-form label { font-size: 11px; }
+  .booking-guidance { font-size: 11px; }
   .form-row { grid-template-columns: 1fr 1fr; gap: 9px; }
   .faq-section { grid-template-columns: 1fr; gap: 30px; padding-top: 62px; padding-bottom: 67px; }
   .faq-intro h2 { font-size: 40px; }
