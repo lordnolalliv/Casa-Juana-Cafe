@@ -29,6 +29,7 @@ const carousel = document.querySelector(".hero-carousel");
 const carouselSlides = Array.from(document.querySelectorAll(".hero-photo"));
 const carouselDots = Array.from(document.querySelectorAll(".carousel-dot"));
 const carouselToggle = document.querySelector("[data-carousel-toggle]");
+const heroOverlay = document.querySelector(".hero-overlay");
 const heroCaption = document.querySelector("#hero-caption");
 const heroHeading = document.querySelector("#hero-heading");
 const heroCopy = document.querySelector("#hero-copy");
@@ -52,10 +53,10 @@ const heroCaptions = [
 if (carousel && carouselSlides.length > 1 && carouselToggle) {
   let activeSlide = 0;
   let timer;
-  let userPaused = reducedMotion.matches;
-  let pointerInside = false;
-  let focusInside = false;
+  let userPaused = false;
   let captionTimer;
+  let exitTimer;
+  let fadeTimer;
 
   function updateHeroCaption() {
     const caption = heroCaptions[activeSlide];
@@ -67,15 +68,30 @@ if (carousel && carouselSlides.length > 1 && carouselToggle) {
       heroHeading.innerHTML = caption.heading;
       heroCopy.textContent = caption.copy;
       window.requestAnimationFrame(() => heroCaption.classList.remove("is-changing"));
-    }, reducedMotion.matches ? 0 : 180);
+    }, reducedMotion.matches ? 0 : 250);
   }
 
-  function updateCarousel() {
+  function updateCarousel(previousSlide = -1) {
+    window.clearTimeout(exitTimer);
+    window.clearTimeout(fadeTimer);
+
     carouselSlides.forEach((slide, index) => {
       const isActive = index === activeSlide;
+      const isExiting = index === previousSlide && previousSlide !== activeSlide;
       slide.classList.toggle("is-active", isActive);
+      slide.classList.toggle("is-exiting", isExiting);
       slide.setAttribute("aria-hidden", String(!isActive));
     });
+
+    if (previousSlide !== -1 && previousSlide !== activeSlide) {
+      if (heroOverlay && !reducedMotion.matches) {
+        heroOverlay.classList.add("is-fading");
+        fadeTimer = window.setTimeout(() => heroOverlay.classList.remove("is-fading"), 450);
+      }
+      exitTimer = window.setTimeout(() => {
+        carouselSlides.forEach((slide) => slide.classList.remove("is-exiting"));
+      }, 1450);
+    }
 
     carouselDots.forEach((dot, index) => {
       const isActive = index === activeSlide;
@@ -87,14 +103,15 @@ if (carousel && carouselSlides.length > 1 && carouselToggle) {
   }
 
   function showSlide(index) {
+    const previousSlide = activeSlide;
     activeSlide = (index + carouselSlides.length) % carouselSlides.length;
-    updateCarousel();
+    updateCarousel(previousSlide);
   }
 
   function updateAutoplay() {
     window.clearInterval(timer);
-    if (!userPaused && !pointerInside && !focusInside && !document.hidden) {
-      timer = window.setInterval(() => showSlide(activeSlide + 1), 6000);
+    if (!userPaused && !document.hidden) {
+      timer = window.setInterval(() => showSlide(activeSlide + 1), 4000);
     }
 
     carouselToggle.textContent = userPaused ? "▶" : "Ⅱ";
@@ -120,36 +137,14 @@ if (carousel && carouselSlides.length > 1 && carouselToggle) {
     userPaused = !userPaused;
     updateAutoplay();
   });
-  carousel.addEventListener("pointerenter", () => {
-    pointerInside = true;
-    updateAutoplay();
-  });
-  carousel.addEventListener("pointerleave", () => {
-    pointerInside = false;
-    updateAutoplay();
-  });
-  carousel.addEventListener("focusin", () => {
-    focusInside = true;
-    updateAutoplay();
-  });
-  carousel.addEventListener("focusout", (event) => {
-    if (!carousel.contains(event.relatedTarget)) {
-      focusInside = false;
-      updateAutoplay();
-    }
-  });
   document.addEventListener("visibilitychange", updateAutoplay);
-  if (typeof reducedMotion.addEventListener === "function") {
-    reducedMotion.addEventListener("change", (event) => {
-      if (event.matches) {
-        userPaused = true;
-        updateAutoplay();
-      }
-    });
-  }
 
   updateAutoplay();
 }
+
+carouselSlides.forEach((slide) => {
+  slide.addEventListener("error", () => slide.classList.add("is-broken"));
+});
 
 const bookingDate = document.querySelector("#booking-date");
 const bookingTime = document.querySelector("#booking-time");
@@ -162,7 +157,11 @@ const customerContact = document.querySelector("#customer-contact");
 const bookingForm = document.querySelector("#booking-form");
 const bookingMessage = document.querySelector("#form-message");
 const submitButton = bookingForm.querySelector('button[type="submit"]');
+const formStep = bookingForm.querySelector(".form-step");
 const bookingDisclaimer = document.querySelector("#booking-disclaimer");
+const formFallback = document.querySelector("#form-fallback");
+const mailtoFallback = document.querySelector("#mailto-fallback");
+const faqBookingAnswer = document.querySelector("#faq-booking-answer");
 const consentCopy = bookingForm.querySelector(".consent-row span");
 const BOOKING_ENDPOINT = "";
 const PHP_BOOKING_ENDPOINT = bookingForm.dataset.bookingEndpoint || "";
@@ -171,16 +170,36 @@ const localToday = new Date();
 const dateOffset = localToday.getTimezoneOffset() * 60000;
 bookingDate.min = new Date(localToday.getTime() - dateOffset).toISOString().slice(0, 10);
 
-if (BOOKING_ENDPOINT) {
+function setFormMessage(text, type = "") {
+  bookingMessage.textContent = text;
+  bookingMessage.classList.toggle("is-success", type === "success");
+  bookingMessage.classList.toggle("is-error", type === "error");
+}
+
+function configureDirectSubmission(disclaimerText, consentText) {
   submitButton.firstChild.textContent = "Send booking request ";
-  consentCopy.textContent = "I agree Casa Juana may store my details in its private booking sheet and contact me about this request. My request is not confirmed until the cafe replies.";
-  bookingDisclaimer.textContent = "Your request is emailed to the cafe and stored in its private booking sheet. Rates vary by date, guest count, and package.";
+  if (formStep) formStep.textContent = "DIRECT REQUEST";
+  if (formFallback) formFallback.hidden = true;
+  if (faqBookingAnswer) {
+    faqBookingAnswer.textContent =
+      "No. Submitting sends a booking request for the cafe to review. Your booking is only confirmed once Casa Juana replies with availability and rates.";
+  }
+  consentCopy.textContent = consentText;
+  bookingDisclaimer.textContent = disclaimerText;
+}
+
+if (BOOKING_ENDPOINT) {
+  configureDirectSubmission(
+    "Your request is emailed to the cafe and stored in its private booking sheet. Rates vary by date, guest count, and package.",
+    "I agree Casa Juana may store my details in its private booking sheet and contact me about this request. My request is not confirmed until the cafe replies."
+  );
 }
 
 if (PHP_BOOKING_ENDPOINT) {
-  submitButton.firstChild.textContent = "Send booking request ";
-  consentCopy.textContent = "I agree Casa Juana may store my details and contact me about this request. My request is not confirmed until the cafe replies.";
-  bookingDisclaimer.textContent = "Your request is saved for the cafe to review. Rates vary by date, guest count, and package.";
+  configureDirectSubmission(
+    "Your request is saved for the cafe to review. Rates vary by date, guest count, and package.",
+    "I agree Casa Juana may store my details and contact me about this request. My request is not confirmed until the cafe replies."
+  );
   const manilaParts = new Intl.DateTimeFormat("en-US", {
     timeZone: "Asia/Manila", year: "numeric", month: "2-digit", day: "2-digit"
   }).formatToParts(new Date());
@@ -229,6 +248,50 @@ bookingDate.addEventListener("input", updateBookingConstraints);
 bookingTime.addEventListener("input", updateBookingConstraints);
 updateBookingConstraints();
 
+document.querySelectorAll("[data-booking-select]").forEach((trigger) => {
+  trigger.addEventListener("click", () => {
+    const selected = trigger.dataset.bookingSelect;
+    const hasOption = Array.from(bookingType.options).some((opt) => opt.value === selected);
+    if (hasOption) {
+      bookingType.value = selected;
+      updateBookingConstraints();
+    }
+  });
+});
+
+function buildInquiryDetails() {
+  const booking = new FormData(bookingForm);
+  const rawDate = booking.get("date");
+  const formattedDate = rawDate
+    ? new Intl.DateTimeFormat("en-PH", { dateStyle: "full" }).format(new Date(`${rawDate}T12:00:00`))
+    : "";
+  const type = booking.get("bookingType") || "General inquiry";
+  const body = [
+    "Hello Casa Juana Cafe,",
+    "I'd like to make a booking inquiry.",
+    "",
+    booking.get("bookingType") ? `Booking: ${booking.get("bookingType")}` : "",
+    formattedDate ? `Preferred date: ${formattedDate}` : "",
+    booking.get("time") ? `Preferred time: ${booking.get("time")}` : "",
+    booking.get("guests") ? `Guests: ${booking.get("guests")}` : "",
+    booking.get("occasion") ? `Occasion: ${booking.get("occasion")}` : "",
+    booking.get("name") ? `Name: ${booking.get("name")}` : "",
+    booking.get("contact") ? `Contact: ${booking.get("contact")}` : "",
+    booking.get("notes") ? `Details: ${booking.get("notes")}` : ""
+  ].filter(Boolean).join("\n");
+
+  return { subject: `Casa Juana booking inquiry: ${type}`, body };
+}
+
+if (mailtoFallback) {
+  mailtoFallback.addEventListener("click", (event) => {
+    event.preventDefault();
+    const { subject, body } = buildInquiryDetails();
+    const mailtoUrl = `mailto:${BUSINESS_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    window.location.href = mailtoUrl;
+  });
+}
+
 function validateContact() {
   const value = customerContact.value.trim();
   const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
@@ -242,6 +305,11 @@ function validateContact() {
 customerContact.addEventListener("input", validateContact);
 
 bookingForm.addEventListener("submit", async (event) => {
+  if (submitButton.hidden) {
+    event.preventDefault();
+    reviewInquiry();
+    return;
+  }
   updateBookingConstraints();
   validateContact();
   if (!bookingForm.reportValidity()) {
@@ -254,7 +322,7 @@ bookingForm.addEventListener("submit", async (event) => {
     if (submitButton.disabled) return;
     submitButton.disabled = true;
     bookingForm.setAttribute("aria-busy", "true");
-    bookingMessage.textContent = "Sending your booking request...";
+    setFormMessage("Sending your booking request...");
     try {
       const response = await fetch(PHP_BOOKING_ENDPOINT, {
         method: "POST",
@@ -264,11 +332,14 @@ bookingForm.addEventListener("submit", async (event) => {
       });
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || "Unable to save your request.");
-      bookingMessage.textContent = `${result.message} Reference: ${result.id}`;
+      setFormMessage(`${result.message} Reference: ${result.id}`, "success");
+      bookingForm.reset();
+      updateBookingConstraints();
     } catch (error) {
-      bookingMessage.textContent = error.name === "TimeoutError" || error instanceof TypeError || error instanceof SyntaxError
+      const message = error.name === "TimeoutError" || error instanceof TypeError || error instanceof SyntaxError
         ? "We couldn't verify whether your request was saved. Retry with the same details, or call +63 960 385 0662."
         : error.message;
+      setFormMessage(message, "error");
     } finally {
       submitButton.disabled = false;
       bookingForm.removeAttribute("aria-busy");
@@ -281,36 +352,173 @@ bookingForm.addEventListener("submit", async (event) => {
     bookingForm.action = BOOKING_ENDPOINT;
     bookingForm.method = "post";
     bookingForm.target = "_blank";
-    bookingMessage.textContent = "Sending your request securely. A receipt will open in a new tab.";
+    setFormMessage("Sending your request securely. A receipt will open in a new tab.", "success");
     bookingForm.submit();
     return;
   }
 
   event.preventDefault();
 
-  const booking = new FormData(bookingForm);
-  const date = new Date(`${booking.get("date")}T12:00:00`);
-  const formattedDate = new Intl.DateTimeFormat("en-PH", { dateStyle: "full" }).format(date);
-  const message = [
-    "Hello Casa Juana Cafe,",
-    "I'd like to make a booking inquiry.",
-    "",
-    `Booking: ${booking.get("bookingType")}`,
-    `Preferred date: ${formattedDate}`,
-    `Preferred time: ${booking.get("time")}`,
-    `Guests: ${booking.get("guests")}`,
-    booking.get("occasion") ? `Occasion: ${booking.get("occasion")}` : "",
-    `Name: ${booking.get("name")}`,
-    `Contact: ${booking.get("contact")}`,
-    booking.get("notes") ? `Details: ${booking.get("notes")}` : ""
-  ].filter(Boolean).join("\n");
-
+  const { subject, body } = buildInquiryDetails();
   const gmailUrl = new URL("https://mail.google.com/mail/");
   gmailUrl.searchParams.set("view", "cm");
   gmailUrl.searchParams.set("fs", "1");
   gmailUrl.searchParams.set("to", BUSINESS_EMAIL);
-  gmailUrl.searchParams.set("su", `Casa Juana booking inquiry: ${booking.get("bookingType")}`);
-  gmailUrl.searchParams.set("body", message);
+  gmailUrl.searchParams.set("su", subject);
+  gmailUrl.searchParams.set("body", body);
   window.open(gmailUrl.toString(), "_blank", "noopener,noreferrer");
-  bookingMessage.textContent = `Your inquiry is ready in Gmail. Press Send to contact the cafe at ${BUSINESS_EMAIL}. Your booking is not confirmed until the cafe replies.`;
+  setFormMessage(`Your inquiry is ready in Gmail. Press Send to contact the cafe at ${BUSINESS_EMAIL}. Your booking is not confirmed until the cafe replies.`, "success");
 });
+
+const revealGroups = [
+  ".intro-copy, .intro-description",
+  ".intro-facts > div",
+  ".section-heading",
+  ".offering-card",
+  ".menu-photo, .menu-copy",
+  ".booking-copy, .booking-form",
+  ".faq-intro",
+  ".faq-item",
+  ".visit-heading, .visit-directions, .visit-map"
+];
+
+if (!reducedMotion.matches && "IntersectionObserver" in window) {
+  const revealTargets = [];
+  revealGroups.forEach((selector) => {
+    document.querySelectorAll(selector).forEach((element, index) => {
+      element.classList.add("fade-reveal");
+      element.style.setProperty("--reveal-delay", `${Math.min(index * 90, 270)}ms`);
+      revealTargets.push(element);
+    });
+  });
+
+  const revealObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add("is-visible");
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: 0.12, rootMargin: "0px 0px -30px 0px" });
+
+  revealTargets.forEach((element) => revealObserver.observe(element));
+}
+
+const fields = document.querySelector("#inquiry-fields");
+const summary = document.querySelector("#summary");
+function setReview(active) {
+  fields.hidden = active;
+  summary.hidden = submitButton.hidden = !active;
+  (active ? summary.querySelector("h3") : bookingType).focus();
+}
+function reviewInquiry() {
+  updateBookingConstraints();
+  validateContact();
+  if (!bookingForm.reportValidity()) return;
+  summary.querySelector("p").textContent = buildInquiryDetails().body;
+  setReview(true);
+}
+document.querySelector("#review").onclick = reviewInquiry;
+document.querySelector("#edit").onclick = () => setReview(false);
+bookingForm.addEventListener("reset", () => setReview(false));
+bookingForm.addEventListener("invalid", () => {
+  if (fields.hidden) setReview(false);
+}, true);
+
+const header = document.querySelector(".site-header");
+const links = [...mainNav.querySelectorAll("a")];
+function markSection() {
+  document.body.classList.toggle("past-top", scrollY > 45);
+  let current;
+  for (const link of links) {
+    const top = document.querySelector(link.hash).getBoundingClientRect().top;
+    if (top <= header.offsetHeight + 60 && (!current || top > current.top)) current = {link, top};
+  }
+  for (const link of links) {
+    if (current?.link === link) link.setAttribute("aria-current", "location");
+    else link.removeAttribute("aria-current");
+  }
+}
+window.addEventListener("scroll", markSection, {passive:true});
+markSection();
+
+const services = [
+  ["Cafe", "1547592180-85f173990554", "Stop in for a meal or ask about packed lunches and local delivery.", 1],
+  ["Catering", "1555244162-803834f70033", "Tell us your occasion, guest count and whether you prefer trays, packed meals or a buffet.", 2],
+  ["Private events", "1519167758481-83f550bb49b3", "Planning a reunion or celebration? Ask about seating, setup and catering for your group.", 3],
+  ["Pickleball", "1595435934249-5df7ed86e1c0", "Share your preferred court time and number of players. Ask about equipment before visiting.", 4],
+  ["Pool day", "1576013551627-0cc20b96c2a7", "Plan a swim with friends. Check day-use hours, group rates and pool rules with the cafe.", 5],
+  ["Overnight stays", "1611892440504-42a792e24d32", "Include your arrival date, number of nights and party size to ask about rooms.", 6]
+];
+const dishes = [
+  ["Garlic fried rice", "1603133872878-684f208fb84b", "Toasted garlic, scallions and fluffy rice.", "Mains", "₱120", true],
+  ["Grilled chicken", "1532550907401-a500c9a57435", "Citrus-marinated chicken with a smoky finish.", "Mains", "₱220"],
+  ["Pancakes", "1528207776546-365bb710ee93", "A warm stack with butter and syrup.", "Sweets", "₱160"],
+  ["Chocolate cake", "1578985545062-69928b1d9587", "Rich chocolate layers with soft frosting.", "Sweets", "₱140"],
+  ["Iced coffee", "1461023058943-07fcbe16d735", "Coffee poured over ice with milk.", "Drinks", "₱110", true],
+  ["Calamansi cooler", "1621263764928-df1444c5e859", "A bright citrus drink served over ice.", "Drinks", "₱90"]
+];
+const gallery = services.map(([name,id],i) => [name,id,"Sample photograph",["Dining","Dining","Events","Leisure","Leisure","Stays"][i]]);
+const preview = document.querySelector("#preview");
+const pager = preview.querySelector(".pager");
+const plan = preview.querySelector("a");
+const photo = (id,width) => "https://images.unsplash.com/photo-" + id + "?auto=format&fit=crop&q=82&w=" + width;
+preview.querySelector(".dismiss").onclick = () => preview.close();
+preview.onkeydown = event => {
+  if (pager.hidden) return;
+  if (event.key === "ArrowLeft") pager.firstElementChild.click();
+  if (event.key === "ArrowRight") pager.lastElementChild.click();
+};
+function collection(selector, items) {
+  const section = document.querySelector(selector);
+  const tiles = section.querySelector(".tiles");
+  const filters = section.querySelector(".filters");
+  const isGallery = items === gallery;
+  let visible = items;
+  function show(index) {
+    const [name,id,description,type,price] = visible[index];
+    const img = preview.querySelector("img");
+    img.src = photo(id,1500);
+    img.alt = "Sample photo for " + name;
+    preview.querySelector("h3").textContent = name;
+    preview.querySelector("p").textContent = description + (price ? " Sample price " + price : "");
+    pager.hidden = !isGallery;
+    plan.hidden = isGallery;
+    plan.onclick = () => {
+      preview.close();
+      bookingType.selectedIndex = price ? 1 : type;
+      bookingType.dispatchEvent(new Event("change"));
+      if (fields.hidden) setReview(false);
+    };
+    pager.firstElementChild.onclick = () => show((index + visible.length - 1) % visible.length);
+    pager.lastElementChild.onclick = () => show((index + 1) % visible.length);
+    if (!preview.open) preview.showModal();
+  }
+  function render(category) {
+    visible = items.filter(item => category === "All" || item[3] === category);
+    tiles.replaceChildren();
+    visible.forEach(([name,id,description,type,price,featured], index) => {
+      const tile = document.createElement("button");
+      tile.className = "tile";
+      tile.innerHTML = '<img loading="lazy" alt="" src="' + photo(id,760) + '">' +
+        '<span>' + name + '<small>' + (price || "↗") + '</small></span>' +
+        (price ? '<p>' + description + '</p>' : '') +
+        (featured ? '<b>Sample bestseller</b>' : '');
+      tile.onclick = () => show(index);
+      tiles.append(tile);
+    });
+    filters?.querySelectorAll("button").forEach(button => button.setAttribute("aria-pressed", String(button.textContent === category)));
+  }
+  if (filters) for (const category of ["All", ...new Set(items.map(item => item[3]))]) {
+    const button = document.createElement("button");
+    button.textContent = category;
+    button.onclick = () => render(category);
+    filters.append(button);
+  }
+  render("All");
+}
+collection("#venue", services);
+collection("#menu", dishes);
+collection("#gallery", gallery);
+document.querySelector(".mobile-book").onclick = () => {
+  if (mainNav.classList.contains("is-open")) menuToggle.click();
+};

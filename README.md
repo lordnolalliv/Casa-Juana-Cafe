@@ -8,7 +8,7 @@ A responsive website for Casa Juana Cafe in Alburquerque, Bohol. Visitors can ex
 
 ## Run the website
 
-Open `index.html` in a browser for the static site. Its booking form prepares a WhatsApp message; the visitor must send that message in WhatsApp.
+Open `index.html` in a browser for the static site. Its booking form prepares an inquiry in Gmail (with a default email app and Facebook Messenger fallback); the visitor must send that message to contact the cafe.
 
 To run the website with the PHP booking backend, use PHP 8.2+ with `pdo_sqlite` enabled. From the repository root:
 

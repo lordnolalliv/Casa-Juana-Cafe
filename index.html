@@ -6,6 +6,8 @@
   <meta name="theme-color" content="#f7f4ec">
   <meta name="description" content="Discover Filipino comfort food, catering, pickleball, pool days, private events, and overnight stays at Casa Juana Cafe in Alburquerque, Bohol.">
   <title>Casa Juana Cafe | Food, Events & Stays in Bohol</title>
+  <link rel="icon" type="image/png" href="casa-juana-logo.png">
+  <link rel="apple-touch-icon" href="casa-juana-logo.png">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Casa Juana Cafe | Good food. Good company.">
   <meta property="og:description" content="Filipino comfort food, catering, private events, pickleball, pool days, and overnight stays in Alburquerque, Bohol.">
@@ -17,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=8">
+  <link rel="stylesheet" href="styles.css?v=12">
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -60,11 +62,12 @@
       <img src="casa-juana-logo.png" alt="Casa Juana Cafe logo">
       <span>Casa Juana <small>Cafe · Catering · Events</small></span>
     </a>
+    <a class="mobile-book" href="#booking">Book a visit</a>
     <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="main-navigation">☰</button>
     <nav class="main-nav" id="main-navigation" aria-label="Main navigation">
-      <a href="#experience">The experience</a>
-      <a href="#menu">Our food</a>
-      <a href="#venue">Venue & stays</a>
+      <a href="#experience">Welcome</a>
+      <a href="#venue">Experiences</a>
+      <a href="#menu">Menu</a><a href="#gallery">Gallery</a>
       <a href="#faq">FAQ</a>
       <a class="nav-book" href="#booking">Make a booking <span>↗</span></a>
     </nav>
@@ -85,11 +88,10 @@
           <p class="hero-copy" id="hero-copy">A little taste of home, made for sharing. Join us for a cafe meal, celebrate with your people, or let us bring the feast to you.</p>
         </div>
         <div class="hero-links">
-          <a class="button button-light" href="#booking">Plan your visit <span>↗</span></a>
-          <a class="text-link" href="#experience">Discover Casa Juana <span>↓</span></a>
+          <a class="button button-light" href="#booking">Book a Visit <span>↗</span></a>
+          <a class="text-link" href="#menu">Explore Menu <span>↓</span></a>
         </div>
       </div>
-      <div class="hero-photo-note">Sample photos — replace with Casa Juana images</div>
       <div class="hero-carousel-controls" role="group" aria-label="Slideshow controls">
         <button class="carousel-arrow" type="button" data-carousel-prev aria-label="Show previous image">‹</button>
         <div class="carousel-dots" role="group" aria-label="Choose a slide">
@@ -120,51 +122,32 @@
       </div>
     </section>
 
-    <section class="offerings" id="menu">
-      <div class="section-wrap">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow dark-eyebrow">A PLACE FOR EVERY OCCASION</p>
-            <h2>What are you <em>craving?</em></h2>
-          </div>
-          <a class="arrow-link" href="#booking">Ask about availability <span>↗</span></a>
-        </div>
-        <div class="offering-grid">
-          <article class="offering-card food-card">
-            <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=85" alt="A spread of colorful Filipino comfort food" loading="lazy" decoding="async">
-            <div class="card-content"><span class="card-number">01 / CAFE</span><h3>Come by<br>for a bite.</h3><p>Home-style favorites, cafe bites, and something sweet. Dine in or ask about local delivery and packed meals.</p><a href="#booking">Book a table <span>↗</span></a></div>
-          </article>
-          <article class="offering-card catering-card">
-            <img src="https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=900&q=85" alt="A buffet prepared for a gathering" loading="lazy" decoding="async">
-            <div class="card-content"><span class="card-number">02 / CATERING</span><h3>Gather 'round<br>the table.</h3><p>Party trays, packed lunches, and buffet spreads made for birthdays, weddings, reunions, and more.</p><a href="#booking">Plan your catering <span>↗</span></a></div>
-          </article>
-          <article class="offering-card venue-card" id="venue">
-            <img src="https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?auto=format&fit=crop&w=900&q=85" alt="A peaceful private swimming pool" loading="lazy" decoding="async">
-            <div class="card-content"><span class="card-number">03 / EVENTS & STAYS</span><h3>Your own little<br>getaway.</h3><p>Play pickleball, celebrate, take a dip, or stay the night. Ask us about court bookings, private events, pool days, and overnight packages.</p><a href="#booking">Explore the venue <span>↗</span></a></div>
-          </article>
-        </div>
-      </div>
+    <section class="collection section-wrap" id="venue">
+      <p class="eyebrow dark-eyebrow">EXPERIENCES</p>
+      <h2>Spend the day <em>your way.</em></h2>
+      <div class="tiles"></div>
     </section>
-
-    <section class="menu-highlight section-wrap">
-      <div class="menu-photo">
-        <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1100&q=90" alt="Freshly prepared dishes ready to share" loading="lazy" decoding="async">
-        <span class="photo-caption">A little of everything, please.</span>
-      </div>
-      <div class="menu-copy">
-        <p class="eyebrow dark-eyebrow">MADE FOR THE MIDDLE OF THE TABLE</p>
-        <h2>Filipino favorites,<br><em>with room for more.</em></h2>
-        <p>Build your spread with the dishes everyone reaches for. Our menu includes comforting classics, cafe bites, desserts, and generous party trays.</p>
-        <div class="menu-list">
-          <span>Fried chicken & chicken inasal</span><span>Beefsteak & roast beef</span>
-          <span>Buttered shrimp & shanghai lumpia</span><span>Bam-e, pancit & baked mac</span>
-          <span>Club sandwiches & fries</span><span>Maja blanca & leche flan</span>
-        </div>
-        <p class="menu-footnote">Menu and pricing vary by order. Get in touch for today's options and a custom quote.</p>
-        <a class="button button-dark" href="#booking">Ask about the menu <span>↗</span></a>
-      </div>
+    <section class="collection section-wrap" id="menu">
+      <p class="eyebrow dark-eyebrow">SAMPLE MENU</p>
+      <h2>For the <em>table.</em></h2>
+      <p>Dishes, prices and bestseller labels are examples for owner review.</p>
+      <div class="filters"></div><div class="tiles"></div>
     </section>
-
+    <section class="collection section-wrap" id="gallery">
+      <p class="eyebrow dark-eyebrow">GALLERY</p>
+      <h2>A little <em>escape.</em></h2>
+      <p>These sample photos illustrate the concept while we await Casa Juana’s own photos.</p>
+      <div class="filters"></div><div class="tiles"></div>
+    </section>
+    <dialog id="preview" aria-labelledby="preview-title">
+      <button type="button" class="dismiss" aria-label="Close preview">×</button>
+      <img alt="">
+      <div class="preview-copy">
+        <h3 id="preview-title"></h3><p></p>
+        <a class="button button-dark" href="#booking">Plan a visit ↗</a>
+        <div class="pager"><button type="button">← Previous</button><button type="button">Next →</button></div>
+      </div>
+    </dialog>
     <section class="booking-section" id="booking">
       <div class="booking-wrap">
         <div class="booking-copy">
@@ -175,12 +158,15 @@
             <span class="contact-symbol">✆</span>
             <div><small>Prefer to talk?</small><a href="tel:+639603850662">+63 960 385 0662</a></div>
           </div>
-          <a class="booking-facebook" href="https://www.facebook.com/casajuanacafe" target="_blank" rel="noopener noreferrer">Message us on Facebook <span>↗</span></a>
-          <p class="booking-hours">Cafe hours: Monday–Saturday, 8:00 AM–5:00 PM<br>For event and overnight inquiries, message us anytime.</p>
+          <div class="booking-alt-links">
+            <a class="booking-facebook" href="https://m.me/casajuanacafe" target="_blank" rel="noopener noreferrer">Message on Messenger <span>↗</span></a>
+            <a class="booking-facebook" href="https://www.facebook.com/casajuanacafe" target="_blank" rel="noopener noreferrer">Visit Facebook page <span>↗</span></a>
+          </div>
+          <p class="booking-hours">Cafe walk-in hours: Monday–Saturday, 8:00 AM–5:00 PM<br>Sunday pool day-use, pickleball, private events, and overnight stays are available by prior inquiry.</p>
         </div>
         <form class="booking-form" id="booking-form">
           <div class="form-heading"><span>YOUR BOOKING INQUIRY</span><span class="form-step">GMAIL</span></div>
-          <label for="booking-type">What are you planning?</label>
+          <div id="inquiry-fields"><label for="booking-type">What are you planning?</label>
           <select id="booking-type" name="bookingType" required>
             <option value="" selected disabled>Choose an experience</option>
             <option>Table reservation</option>
@@ -222,8 +208,15 @@
             <input name="consent" type="checkbox" value="yes" required>
             <span>I agree Casa Juana may use my details to respond to this request. My request is not confirmed until the cafe replies.</span>
           </label>
-          <button class="button button-dark submit-button" type="submit">Write inquiry in Gmail <span>↗</span></button>
+                    <button class="button button-dark submit-button" type="button" id="review">Review inquiry →</button>
+          </div>
+          <div id="summary" hidden>
+            <h3 tabindex="-1">Review your inquiry</h3><p></p>
+            <button type="button" id="edit">← Edit details</button>
+          </div>
+          <button hidden class="button button-dark submit-button" type="submit">Write inquiry in Gmail <span>↗</span></button>
           <p class="form-disclaimer" id="booking-disclaimer">Gmail opens with your inquiry ready to send. Press Send in Gmail to contact the cafe. Your booking is not confirmed until the cafe replies.</p>
+          <p class="form-fallback" id="form-fallback">Not using Gmail on this device? <a href="#" id="mailto-fallback">Open in your default email app</a> or <a href="https://m.me/casajuanacafe" target="_blank" rel="noopener noreferrer">message us on Facebook</a>.</p>
           <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
         </form>
       </div>
@@ -234,24 +227,24 @@
         <p class="eyebrow dark-eyebrow">GOOD TO KNOW</p>
         <h2 id="faq-heading">A few things<br><em>you may be wondering.</em></h2>
         <p>Need help with something else? Call or message us and we’ll be happy to help.</p>
-        <a class="arrow-link" href="tel:+639603850662">Call +63 960 385 0662 <span>â†—</span></a>
+        <a class="arrow-link" href="tel:+639603850662">Call +63 960 385 0662 <span>↗</span></a>
       </div>
       <div class="faq-list">
         <details class="faq-item">
           <summary>Is my booking confirmed when I submit the form?<span aria-hidden="true"></span></summary>
-          <p>No. The form opens a prepared email in Gmail. After you press Send, the cafe will reply to confirm availability, options, and pricing.</p>
+          <p id="faq-booking-answer">No. Submitting prepares your inquiry so the cafe can review your preferred date, guest count, and notes. Your booking is only confirmed once Casa Juana replies with availability and rates.</p>
         </details>
         <details class="faq-item">
           <summary>What can I ask Casa Juana about?<span aria-hidden="true"></span></summary>
           <p>You can inquire about cafe table reservations, catering and packed meals, private events, pickleball court bookings, pool day-use, and overnight stays.</p>
         </details>
         <details class="faq-item">
-          <summary>Where can I see the menu and prices?<span aria-hidden="true"></span></summary>
-          <p>Menu choices and prices can vary by order. Email or message the cafe on Facebook for current options and a quote.</p>
+          <summary>Where can I see the menu, packages, and rates?<span aria-hidden="true"></span></summary>
+          <p>Menu items, catering packages, pool day-use fees, court rates, and overnight stay pricing depend on your date and group size. Submit an inquiry above or message us on Facebook for current rates and a custom quote.</p>
         </details>
         <details class="faq-item">
-          <summary>When is the cafe open?<span aria-hidden="true"></span></summary>
-          <p>The cafe is open Monday to Saturday, 8:00 AM to 5:00 PM. For event and overnight inquiries, you can message the cafe anytime.</p>
+          <summary>When is the cafe open, and what about Sundays?<span aria-hidden="true"></span></summary>
+          <p>The cafe is open Monday to Saturday, 8:00 AM to 5:00 PM for walk-ins and table reservations. For Sunday private events, pool day-use, pickleball, or overnight stays, send an inquiry ahead of time so we can confirm availability.</p>
         </details>
       </div>
     </section>
@@ -274,7 +267,16 @@
     </section>
   </main>
 
-  <footer class="site-footer contact-footer">
+  <nav class="shortcuts" aria-label="Quick links">
+      <strong>See you at Casa Juana.</strong>
+      <a href="#venue">Experiences</a><a href="#menu">Menu</a><a href="#gallery">Gallery</a><a href="#booking">Book a visit</a>
+      <a href="https://www.facebook.com/casajuanacafe" aria-label="Facebook"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M14 22V13h3l.5-4H14V7c0-1 .3-2 2-2h2V1.5L15 1c-3 0-5 2-5 5v3H7v4h3v9z"/></svg></a>
+    </nav>
+    <div class="floating">
+      <a href="#home" aria-label="Back to top">↑</a>
+      <a href="https://m.me/casajuanacafe" target="_blank" rel="noopener noreferrer" aria-label="Open Messenger"><svg width="24" height="24" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 9.5 0 0 0-7 16.3V22l4-1.5A10 9.5 0 1 0 12 2"/><path fill="#304c3e" d="m5 15 6-7 3 3 5-3-6 7-3-3z"/></svg></a>
+    </div>
+    <footer class="site-footer contact-footer">
     <a class="brand footer-brand" href="#home" aria-label="Casa Juana Cafe home">
       <img src="casa-juana-logo.png" alt="">
       <span>Casa Juana <small>Cafe · Catering · Events</small></span>
@@ -300,6 +302,6 @@
     </a>
     <p class="footer-copyright">© 2026 Casa Juana Cafe. All rights reserved.</p>
   </footer>
-  <script src="script.js"></script>
+  <script src="script.js?v=12"></script>
 </body>
 </html>
